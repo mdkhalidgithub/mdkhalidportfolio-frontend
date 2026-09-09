@@ -73,7 +73,8 @@ export const Contact: React.FC = () => {
     try {
       // Send to Backend API
       const backendUrl =
-        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://mdkhalidportfolio-backend.vercel.app";
 
       const res = await fetch(`${backendUrl}/api/contact`, {
         method: "POST",
