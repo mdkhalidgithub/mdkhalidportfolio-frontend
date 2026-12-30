@@ -18,9 +18,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
       {/* Modal Container */}
-      <div className="relative w-full max-w-4xl max-h-[90vh] bg-[#1A1A1A] border border-brand-500/30 rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden text-neutral-200">
+      <div className="animate-dialog-in relative w-full max-w-4xl max-h-[90vh] bg-[#1A1A1A] border border-brand-500/30 rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden text-neutral-200">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#121212] border-b border-white/[0.08]">
           <div className="flex items-center gap-3">

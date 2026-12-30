@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Reveal } from "@/components/Motion";
 import { personalInfo } from "@/data/portfolioData";
 import { Github, Linkedin, Code2, Mail, ArrowUp } from "lucide-react";
 
@@ -37,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerminal, onOpenResume }) 
   return (
     <footer className="border-t border-ink-line bg-ink text-white">
       <div className="container-page grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-6">
+        <Reveal className="md:col-span-6">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/profile.jpg" alt="" className="h-12 w-12 rounded-xl object-cover object-top" />
@@ -55,26 +56,28 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerminal, onOpenResume }) 
                 rel="noopener noreferrer"
                 aria-label={label}
                 title={label}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 transition-colors hover:border-brand-600 hover:bg-brand-600"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 transition duration-200 hover:-translate-y-1 hover:border-brand-600 hover:bg-brand-600"
               >
                 <Icon className="h-5 w-5" />
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <nav aria-label="Footer" className="md:col-span-3">
-          <h2 className="text-xl font-bold">Menu</h2>
-          <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3">
-            {NAV_LINKS.map((link) => (
-              <a key={link.label} href={link.href} className={linkClass}>
-                {link.label}
-              </a>
-            ))}
-          </div>
-        </nav>
+        <Reveal delay={0.1} className="md:col-span-3">
+          <nav aria-label="Footer">
+            <h2 className="text-xl font-bold">Menu</h2>
+            <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3">
+              {NAV_LINKS.map((link) => (
+                <a key={link.label} href={link.href} className={linkClass}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </nav>
+        </Reveal>
 
-        <div className="md:col-span-3">
+        <Reveal delay={0.2} className="md:col-span-3">
           <h2 className="text-xl font-bold">More</h2>
           <div className="mt-5 flex flex-col items-start gap-3">
             <button onClick={onOpenResume} className={linkClass}>
@@ -93,11 +96,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerminal, onOpenResume }) 
               Launch terminal
             </button>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <div className="border-t border-ink-line">
-        <div className="container-page flex items-center justify-between gap-4 py-6">
+        <div className="container-page flex items-center justify-between gap-4 pb-24 pt-6">
           <p className="text-sm text-neutral-400">
             © 2026 {personalInfo.name}. All rights reserved.
           </p>

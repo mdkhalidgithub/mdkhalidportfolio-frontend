@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
 import { FileDown, Mail, Github, Linkedin, Code2 } from "lucide-react";
 
@@ -12,6 +13,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   const [titleIndex, setTitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+
+  // The skyline scrolls slower than the copy, which fades out as it leaves
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const facadeY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const copyOpacity = useTransform(scrollYProgress, [0.3, 0.9], [1, 0]);
 
   // Typewriter effect for rotating titles
   useEffect(() => {
@@ -53,18 +61,25 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="hero-backdrop relative flex min-h-[640px] flex-col justify-center overflow-hidden pb-24 pt-36 text-white lg:min-h-[78vh] lg:pb-32"
     >
-      <HeroFacade />
+      <motion.div style={{ y: facadeY }} className="pointer-events-none absolute inset-0">
+        <HeroFacade />
+      </motion.div>
 
-      <div className="container-page relative text-center">
-        <p className="text-2xl font-semibold sm:text-3xl lg:text-4xl">Hello, I&apos;m</p>
-        <h1 className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+      <motion.div style={{ y: copyY, opacity: copyOpacity }} className="container-page relative text-center">
+        <p className="animate-rise-in text-2xl font-semibold sm:text-3xl lg:text-4xl">Hello, I&apos;m</p>
+        <h1
+          style={{ animationDelay: "100ms" }}
+          className="animate-rise-in mt-2 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
           {personalInfo.name}
         </h1>
 
-        <p className="mt-4 flex h-10 items-center justify-center text-xl font-semibold text-brand-300 sm:text-2xl">
+        <p
+          style={{ animationDelay: "220ms" }}
+          className="animate-rise-in mt-4 flex h-10 items-center justify-center text-xl font-semibold text-brand-300 sm:text-2xl">
           <span className="sr-only">{personalInfo.titles[0]}</span>
           <span aria-hidden="true">{displayedText}</span>
           <span
@@ -73,11 +88,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           />
         </p>
 
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
+        <p
+          style={{ animationDelay: "320ms" }}
+          className="animate-rise-in mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
           {personalInfo.bio}
         </p>
 
-        <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+        <div
+          style={{ animationDelay: "420ms" }}
+          className="animate-rise-in mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <button onClick={() => scrollToSection("projects")} className="btn-primary">
             View my work
           </button>
@@ -97,7 +116,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </button>
         </div>
 
-        <div className="mt-8 flex justify-center gap-2">
+        <div
+          style={{ animationDelay: "520ms" }}
+          className="animate-rise-in mt-8 flex justify-center gap-2">
           {socials.map(({ href, label, Icon }) => (
             <a
               key={label}
@@ -106,13 +127,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="flex h-11 w-11 items-center justify-center rounded-xl text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-white/75 transition duration-200 hover:-translate-y-1 hover:bg-white/10 hover:text-white"
             >
               <Icon className="h-5 w-5" />
             </a>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
@@ -133,7 +154,7 @@ const HeroFacade: React.FC = () => {
         const slope = i < 4 ? -45 : i > 4 ? 45 : 0;
         const [left, right] = i === 4 ? [30, 30] : slope < 0 ? [45, 0] : [0, 45];
         return (
-          <g key={i}>
+          <g key={i} className="animate-tower" style={{ animationDelay: `${Math.abs(i - 4) * 90}ms` }}>
             <path
               d={`M${x} ${top + left}L${i === 4 ? `${x + 80} ${top}L` : ""}${x + 160} ${top + right}V640H${x}Z`}
               fill="#6597FF"
@@ -147,6 +168,22 @@ const HeroFacade: React.FC = () => {
                 strokeOpacity="0.1"
               />
             ))}
+            {/* A few lit windows, skewed to match the slope of the glass */}
+            {[0, 1, 2].map((n) => {
+              const row = (i * 2 + n * 3) % Math.floor((height - 50) / 62);
+              const wx = x + ((i + n) % 2) * 80;
+              const edge = (px: number) => top + left + ((right - left) * (px - x)) / 160 + 62 * row;
+              return (
+                <path
+                  key={`window-${n}`}
+                  d={`M${wx + 5} ${edge(wx + 5) + 5}L${wx + 75} ${edge(wx + 75) + 5}V${edge(wx + 75) + 57}L${wx + 5} ${edge(wx + 5) + 57}Z`}
+                  fill="#9DBCFF"
+                  fillOpacity="0.1"
+                  className="animate-window"
+                  style={{ animationDelay: `${1.2 + ((i * 5 + n * 7) % 12) * 0.5}s` }}
+                />
+              );
+            })}
             <path d={`M${x + 80} ${top + 25}V640M${x} ${top + left}V640`} stroke="#C9DAFD" strokeOpacity="0.1" />
           </g>
         );

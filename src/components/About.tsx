@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
+import { Reveal, RevealText, TiltCard } from "@/components/Motion";
 import { HeroCodeCard } from "./HeroCodeCard";
 import {
   Code,
@@ -40,31 +42,40 @@ export const About: React.FC = () => {
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <p className="eyebrow-on-dark">Who I am</p>
-              <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-                Engineering scalable, production-ready web &amp; AI systems
-              </h2>
+              <Reveal as="p" className="eyebrow-on-dark">
+                Who I am
+              </Reveal>
+              <RevealText
+                text="Engineering scalable, production-ready web & AI systems"
+                className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl"
+              />
             </div>
             <div className="space-y-5 lg:col-span-7">
               {personalInfo.about.map((paragraph, index) => (
-                <p key={index} className="text-base leading-[1.8] text-neutral-300">
+                <Reveal as="p" key={index} delay={index * 0.1} className="text-base leading-[1.8] text-neutral-300">
                   {paragraph}
-                </p>
+                </Reveal>
               ))}
             </div>
           </div>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft lg:col-span-5">
+            <Reveal className="flex flex-col overflow-hidden rounded-2xl border border-ink-line bg-ink-soft lg:col-span-5">
               {/* Framed so the hair and shoulders both stay in view */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/profile.jpg"
-                alt="Portrait of Md Khalid"
-                width={912}
-                height={1024}
-                className="aspect-square w-full object-cover object-[50%_80%] lg:aspect-[6/5] lg:object-[50%_57%]"
-              />
+              <div className="overflow-hidden">
+                <motion.img
+                  initial={{ scale: 1.2 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                  src="/profile.jpg"
+                  alt="Portrait of Md Khalid"
+                  width={912}
+                  height={1024}
+                  className="aspect-square w-full object-cover object-[50%_80%] lg:aspect-[6/5] lg:object-[50%_57%]"
+                />
+              </div>
               <div className="px-6 pt-6">
                 <p className="text-2xl font-bold tracking-tight">{personalInfo.name}</p>
                 <p className="mt-1 text-base text-brand-400">Software Engineer (Full Stack)</p>
@@ -85,10 +96,10 @@ export const About: React.FC = () => {
                   </div>
                 ))}
               </dl>
-            </div>
-            <div className="min-w-0 lg:col-span-7">
+            </Reveal>
+            <Reveal delay={0.15} className="min-w-0 lg:col-span-7">
               <HeroCodeCard />
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
@@ -96,19 +107,26 @@ export const About: React.FC = () => {
       {/* Capabilities */}
       <div className="py-20 dark:bg-ink-deep lg:py-24">
         <div className="container-page">
-          <p className="eyebrow">What I do</p>
-          <h3 className="section-title mt-3 max-w-2xl">Production engineering capabilities</h3>
+          <Reveal as="p" className="eyebrow">
+            What I do
+          </Reveal>
+          <RevealText
+            as="h3"
+            text="Production engineering capabilities"
+            className="section-title mt-3 max-w-2xl"
+          />
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {CAPABILITIES.map(({ name, Icon }) => (
-              <div
-                key={name}
-                className="card flex items-center gap-4 p-5 hover:border-brand-600 dark:hover:border-brand-400 lg:flex-col lg:items-start lg:p-6"
-              >
-                <span className="icon-badge">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="text-lg font-semibold lg:mt-2">{name}</p>
-              </div>
+            {CAPABILITIES.map(({ name, Icon }, i) => (
+              <Reveal key={name} delay={(i % 4) * 0.08}>
+                <TiltCard
+                  className="card flex items-center gap-4 p-5 hover:border-brand-600 dark:hover:border-brand-400 lg:flex-col lg:items-start lg:p-6"
+                >
+                  <span className="icon-badge">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <p className="text-lg font-semibold lg:mt-2">{name}</p>
+                </TiltCard>
+              </Reveal>
             ))}
           </div>
         </div>

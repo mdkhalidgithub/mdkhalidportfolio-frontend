@@ -128,6 +128,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
+        {/* Scroll reveals start hidden, so show everything when scripts are off */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
       </head>
       <body className="bg-white font-sans text-ink antialiased selection:bg-brand-600 selection:text-white dark:bg-ink dark:text-white">
         <ThemeProvider>{children}</ThemeProvider>

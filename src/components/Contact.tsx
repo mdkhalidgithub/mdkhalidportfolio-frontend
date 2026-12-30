@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { personalInfo } from "@/data/portfolioData";
 import { copyToClipboard } from "@/lib/utils";
+import { Reveal, RevealText } from "@/components/Motion";
 import confetti from "canvas-confetti";
 import {
   ArrowUpRight,
@@ -151,32 +152,39 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact">
       {/* Blue call-to-action band */}
-      <div className="bg-brand-600 py-16 text-white lg:py-20">
-        <div className="container-page flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div className="relative overflow-hidden bg-brand-600 py-16 text-white lg:py-20">
+        <div
+          aria-hidden="true"
+          className="animate-drift pointer-events-none absolute -inset-x-1/4 -inset-y-1/2 bg-[repeating-linear-gradient(90deg,transparent_0_120px,rgba(255,255,255,0.05)_120px_240px)]"
+        />
+        <div className="container-page relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.15]">
-              Let&apos;s build something together
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+            <RevealText
+              text="Let's build something together"
+              className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.15]"
+            />
+            <Reveal as="p" delay={0.15} className="mt-5 max-w-2xl text-lg leading-relaxed">
               I&apos;m open to software engineering opportunities, full-stack development projects, and technically challenging products where I can contribute and grow.
-            </p>
+            </Reveal>
           </div>
-          <a href={`mailto:${personalInfo.email}`} className="btn-white shrink-0 self-start lg:self-center">
-            <Mail className="h-4 w-4" />
-            <span>Email me</span>
-          </a>
+          <Reveal delay={0.25} className="shrink-0 self-start lg:self-center">
+            <a href={`mailto:${personalInfo.email}`} className="btn-white">
+              <Mail className="h-4 w-4" />
+              <span>Email me</span>
+            </a>
+          </Reveal>
         </div>
       </div>
 
       <div className="py-20 dark:bg-ink-deep lg:py-28">
         <div className="container-page grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className="eyebrow">Get in touch</p>
             <h3 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Contact details</h3>
 
             <ul className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-ink-line dark:border-ink-line">
               {channels.map(({ id, label, value, href, Icon }) => (
-                <li key={id} className="flex items-center gap-4 py-5">
+                <li key={id} className="group/card flex items-center gap-4 py-5">
                   <span className="icon-badge">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -203,7 +211,7 @@ export const Contact: React.FC = () => {
                   </button>
                 </li>
               ))}
-              <li className="flex items-center gap-4 py-5">
+              <li className="group/card flex items-center gap-4 py-5">
                 <span className="icon-badge">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -228,9 +236,9 @@ export const Contact: React.FC = () => {
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7">
+          <Reveal delay={0.12} className="lg:col-span-7">
             <h3 className="text-2xl font-semibold tracking-tight">Send a direct message</h3>
             <p className="mb-8 mt-2 text-base text-neutral-600 dark:text-neutral-400">
               Fill out the form below to connect directly regarding roles or collaborations.
@@ -239,7 +247,7 @@ export const Contact: React.FC = () => {
             {formStatus.type && (
               <div
                 role={formStatus.type === "error" ? "alert" : "status"}
-                className={`mb-6 flex items-start gap-3 rounded-xl p-4 text-base ${
+                className={`animate-dialog-in mb-6 flex items-start gap-3 rounded-xl p-4 text-base ${
                   formStatus.type === "success"
                     ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
                     : "bg-red-50 text-red-900 dark:bg-red-950/60 dark:text-red-200"
@@ -338,7 +346,7 @@ export const Contact: React.FC = () => {
                 )}
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

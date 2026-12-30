@@ -1,39 +1,142 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Copy, Cpu, Terminal } from "lucide-react";
+import React, { memo, useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
+import { Check, Copy, Cpu, RotateCcw, Terminal } from "lucide-react";
 import { copyToClipboard } from "@/lib/utils";
 
-export const HeroCodeCard: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-
-  const rawCode = `const softwareEngineer = {
+/** Shown in the editor and copied by the copy button. */
+const CODE = `const softwareEngineer = {
   name: "Md Khalid",
   role: "Software Engineer",
   education: {
     degree: "B.Tech Computer Science",
-    university: "MMU (Deemed University)",
-    year: "2022 - 2026",
+    university: "MMU (Ambala, Haryana)",
     gpa: "7.0 / 10"
   },
   stack: [
-    "React.js", "Next.js", "Node.js",
-    "Express.js", "MongoDB", "Python", "FastAPI"
+    "React.js", "Next.js", "Node.js", "Express.js",
+    "MongoDB", "FastAPI", "Python"
   ],
-  experience: {
-    totalRoles: 5,
-    current: "Genie Realty (Full Stack Developer)",
-    productionProjects: ["Bikaner Laboratory LIMS", "Converiqo.ai"]
-  },
-  problemSolving: {
-    challengesSolved: "180+",
-    platforms: ["LeetCode", "Codeforces"]
+  metrics: {
+    challengesSolved: "180+ (LeetCode/Codeforces)",
+    professionalRoles: 5,
+    productionSystems: [
+      "LIMS Healthcare",
+      "Converiqo.ai"
+    ]
   },
   hireable: true
 };`;
 
+const tokenClass = (token: string, next: string) => {
+  if (token.startsWith('"')) return "syntax-string";
+  if (token === "const") return "syntax-keyword font-semibold";
+  if (token === "true") return "syntax-boolean font-semibold";
+  if (token === "softwareEngineer") return "text-brand-300 font-semibold";
+  if (/^\d+$/.test(token)) return "syntax-number";
+  if (/^\w+$/.test(token) && next.startsWith(":")) return "syntax-property";
+  return "";
+};
+
+/** Each line with its position in CODE and its coloured pieces. */
+const LINES = CODE.split("\n").map((text, index, all) => {
+  const parts = text.match(/"[^"]*"|\w+|[^\w"]+/g) ?? [];
+  let offset = 0;
+  return {
+    start: all.slice(0, index).reduce((sum, line) => sum + line.length + 1, 0),
+    length: text.length,
+    tokens: parts.map((token, i) => {
+      const from = offset;
+      offset += token.length;
+      return { text: token, from, className: tokenClass(token, parts[i + 1] ?? "") };
+    }),
+  };
+});
+
+/** Pause before the next character: quick within words, longer after a line. */
+const typingDelay = (typed: number) => {
+  if (typed === 0) return 500;
+  if (CODE[typed - 1] === "\n") return 110;
+  return 8 + Math.random() * 14;
+};
+
+interface CodeLineProps {
+  number: number;
+  line: (typeof LINES)[number];
+  /** How many characters of this line are written so far. */
+  typed: number;
+  cursor: "typing" | "idle" | null;
+}
+
+/** Unwritten text stays in the page, invisible, so the card never changes size. */
+const CodeLine = memo<CodeLineProps>(function CodeLine({ number, line, typed, cursor }) {
+  return (
+    <div className={`flex ${cursor === "typing" ? "bg-white/[0.04]" : ""}`}>
+      <span
+        aria-hidden="true"
+        className={`mr-4 w-7 shrink-0 select-none border-r border-white/[0.06] pr-2 text-right transition-colors ${
+          cursor ? "text-neutral-300" : "text-neutral-600"
+        }`}
+      >
+        {number}
+      </span>
+      <span className="relative whitespace-pre">
+        {line.tokens.map((token) => {
+          const shown = Math.max(0, typed - token.from);
+          return (
+            <span key={token.from} className={token.className}>
+              {token.text.slice(0, shown)}
+              {shown < token.text.length && (
+                <span data-reveal className="opacity-0">
+                  {token.text.slice(shown)}
+                </span>
+              )}
+            </span>
+          );
+        })}
+        {cursor && (
+          <span
+            aria-hidden="true"
+            style={{ left: `${typed}ch` }}
+            className={`absolute top-1/2 h-[1.2em] w-[2px] -translate-y-1/2 bg-brand-400 ${
+              cursor === "idle" ? "animate-cursor-blink" : ""
+            }`}
+          />
+        )}
+      </span>
+    </div>
+  );
+});
+
+export const HeroCodeCard: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+  const [typed, setTyped] = useState(0);
+  const codeRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(codeRef, { once: true, amount: 0.3 });
+  const reducedMotion = useReducedMotion();
+  const isDone = typed >= CODE.length;
+
+  // Write the code one character at a time once the card is on screen
+  useEffect(() => {
+    if (!inView || isDone) return;
+    if (reducedMotion) {
+      setTyped(CODE.length);
+      return;
+    }
+    const timeout = setTimeout(() => {
+      let next = typed + 1;
+      // An editor indents new lines by itself, so skip over leading spaces
+      if (CODE[next - 1] === "\n") while (CODE[next] === " ") next++;
+      setTyped(next);
+    }, typingDelay(typed));
+    return () => clearTimeout(timeout);
+  }, [inView, isDone, reducedMotion, typed]);
+
+  const activeLine = LINES.reduce((found, line, i) => (typed >= line.start ? i : found), 0);
+
   const handleCopy = async () => {
-    const success = await copyToClipboard(rawCode);
+    const success = await copyToClipboard(CODE);
     if (success) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -58,6 +161,17 @@ export const HeroCodeCard: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <span className="hidden sm:inline-block text-[10px] text-neutral-500 font-mono">TypeScript</span>
+            {!reducedMotion && (
+              <button
+                onClick={() => setTyped(0)}
+                disabled={!isDone}
+                title="Replay typing"
+                aria-label="Replay typing"
+                className="p-1.5 rounded bg-white/[0.04] hover:bg-white/[0.1] text-neutral-400 hover:text-white transition border border-white/[0.05] disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            )}
             <button
               onClick={handleCopy}
               title="Copy code snippet"
@@ -74,93 +188,17 @@ export const HeroCodeCard: React.FC = () => {
         </div>
 
         {/* Code Content with Line Numbers and Syntax Highlighting */}
-        <div className="flex-1 p-4 sm:p-5 overflow-x-auto text-[11px] sm:text-xs lg:text-sm leading-relaxed selection:bg-brand-900/60">
-          <div className="grid grid-cols-[auto_1fr] gap-x-4">
-            {/* Line numbers */}
-            <div className="select-none text-right text-neutral-600 font-mono space-y-0.5 pr-2 border-r border-white/[0.06]">
-              {Array.from({ length: 22 }).map((_, i) => (
-                <div key={i}>{i + 1}</div>
-              ))}
-            </div>
-
-            {/* Code Lines */}
-            <div className="space-y-0.5 text-neutral-200">
-              <div>
-                <span className="syntax-keyword font-semibold">const</span>{" "}
-                <span className="text-brand-300 font-semibold">softwareEngineer</span> = {"{"}
-              </div>
-
-              <div className="pl-4">
-                <span className="syntax-property">name</span>:{" "}
-                <span className="syntax-string">&quot;Md Khalid&quot;</span>,
-              </div>
-
-              <div className="pl-4">
-                <span className="syntax-property">role</span>:{" "}
-                <span className="syntax-string">&quot;Software Engineer&quot;</span>,
-              </div>
-
-              <div className="pl-4">
-                <span className="syntax-property">education</span>: {"{"}
-              </div>
-              <div className="pl-8">
-                <span className="syntax-property">degree</span>:{" "}
-                <span className="syntax-string">&quot;B.Tech Computer Science&quot;</span>,
-              </div>
-              <div className="pl-8">
-                <span className="syntax-property">university</span>:{" "}
-                <span className="syntax-string">&quot;MMU (Ambala, Haryana)&quot;</span>,
-              </div>
-              <div className="pl-8">
-                <span className="syntax-property">gpa</span>:{" "}
-                <span className="syntax-string">&quot;7.0 / 10&quot;</span>
-              </div>
-              <div className="pl-4">{"}"},</div>
-
-              <div className="pl-4">
-                <span className="syntax-property">stack</span>: [
-              </div>
-              <div className="pl-8 text-neutral-300">
-                <span className="syntax-string">&quot;React.js&quot;</span>,{" "}
-                <span className="syntax-string">&quot;Next.js&quot;</span>,{" "}
-                <span className="syntax-string">&quot;Node.js&quot;</span>,{" "}
-                <span className="syntax-string">&quot;Express.js&quot;</span>,
-              </div>
-              <div className="pl-8 text-neutral-300">
-                <span className="syntax-string">&quot;MongoDB&quot;</span>,{" "}
-                <span className="syntax-string">&quot;FastAPI&quot;</span>,{" "}
-                <span className="syntax-string">&quot;Python&quot;</span>
-              </div>
-              <div className="pl-4">],</div>
-
-              <div className="pl-4">
-                <span className="syntax-property">metrics</span>: {"{"}
-              </div>
-              <div className="pl-8">
-                <span className="syntax-property">challengesSolved</span>:{" "}
-                <span className="syntax-string">&quot;180+ (LeetCode/Codeforces)&quot;</span>,
-              </div>
-              <div className="pl-8">
-                <span className="syntax-property">professionalRoles</span>:{" "}
-                <span className="syntax-number">5</span>,
-              </div>
-              <div className="pl-8">
-                <span className="syntax-property">productionSystems</span>: [
-                <span className="syntax-string">&quot;LIMS Healthcare&quot;</span>,{" "}
-                <span className="syntax-string">&quot;Converiqo.ai&quot;</span>]
-              </div>
-              <div className="pl-4">{"}"},</div>
-
-              <div className="pl-4">
-                <span className="syntax-property">hireable</span>:{" "}
-                <span className="syntax-boolean font-semibold">true</span>
-              </div>
-
-              <div>
-                {"}"};
-                <span className="inline-block w-2 h-4 ml-1 bg-brand-400 align-middle animate-cursor-blink" />
-              </div>
-            </div>
+        <div ref={codeRef} className="flex-1 p-4 sm:p-5 overflow-x-auto [&::-webkit-scrollbar-thumb]:bg-neutral-700 text-[11px] sm:text-xs lg:text-sm leading-relaxed selection:bg-brand-900/60">
+          <div className="w-max min-w-full space-y-0.5 text-neutral-200">
+            {LINES.map((line, i) => (
+              <CodeLine
+                key={line.start}
+                number={i + 1}
+                line={line}
+                typed={Math.min(line.length, Math.max(0, typed - line.start))}
+                cursor={i !== activeLine ? null : isDone || typed === 0 ? "idle" : "typing"}
+              />
+            ))}
           </div>
         </div>
 
@@ -172,7 +210,9 @@ export const HeroCodeCard: React.FC = () => {
               Ready for Engineering Roles
             </span>
             <span className="hidden sm:inline-block text-neutral-600">|</span>
-            <span className="hidden sm:inline-block font-mono text-neutral-400">UTF-8</span>
+            <span className="hidden sm:inline-block font-mono text-neutral-400">
+              Ln {activeLine + 1}, Col {typed - LINES[activeLine].start + 1}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 text-brand-300 font-medium">
             <Cpu className="w-3 h-3 text-brand-400" />

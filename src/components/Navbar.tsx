@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { personalInfo } from "@/data/portfolioData";
-import { Menu, X, FileDown, Terminal } from "lucide-react";
+import { Menu, X, FileDown, Snowflake, Terminal } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface NavbarProps {
+  isSnowing: boolean;
+  onToggleSnow: () => void;
   onOpenResume: () => void;
   onOpenTerminal: () => void;
 }
@@ -21,7 +24,11 @@ const NAV_ITEMS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  isSnowing,
+  onToggleSnow,
+  onOpenTerminal,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,7 +72,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
   const solid = scrolled || mobileMenuOpen;
 
   return (
-    <header
+    <motion.header
+      layoutRoot
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid
           ? "border-b border-neutral-200 bg-white text-ink dark:border-ink-line dark:bg-ink dark:text-white"
@@ -96,7 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive ? "true" : undefined}
-                className={`text-base transition-colors ${
+                className={`relative py-2 text-base transition ${
                   isActive
                     ? solid
                       ? "font-bold text-brand-600 dark:text-brand-400"
@@ -105,12 +113,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
               </a>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onToggleSnow}
+            aria-label="Snowfall"
+            aria-pressed={isSnowing}
+            title={isSnowing ? "Turn snow off" : "Turn snow on"}
+            className={`group flex h-11 w-11 items-center justify-center rounded-xl transition-colors hover:text-brand-400 ${
+              isSnowing ? "" : "opacity-50"
+            }`}
+          >
+            <Snowflake className="h-[18px] w-[18px] transition-transform duration-500 group-hover:rotate-180" />
+          </button>
+
           <ThemeToggle />
 
           <button
@@ -145,17 +174,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
       </div>
 
       {mobileMenuOpen && (
-        <div className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-neutral-200 dark:border-ink-line xl:hidden">
+        <div className="animate-fade-in max-h-[calc(100vh-72px)] overflow-y-auto border-t border-neutral-200 dark:border-ink-line xl:hidden">
           <div className="container-page pb-6 pt-2">
             <nav aria-label="Mobile">
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.map((item, i) => {
                 const isActive = activeSection === item.href.substring(1);
                 return (
                   <a
                     key={item.label}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`block border-b border-neutral-200 py-3.5 text-lg dark:border-ink-line ${
+                    style={{ animationDelay: `${i * 40}ms` }}
+                    className={`animate-rise-in block border-b border-neutral-200 py-3.5 text-lg dark:border-ink-line ${
                       isActive ? "font-bold text-brand-600 dark:text-brand-400" : "font-medium"
                     }`}
                   >
@@ -191,6 +221,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenTerminal }) 
           </div>
         </div>
       )}
-    </header>
+    </motion.header>
   );
 };

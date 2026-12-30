@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { ScrollProgress } from "@/components/Motion";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { StatsStrip } from "@/components/StatsStrip";
@@ -12,12 +14,30 @@ import { Education } from "@/components/Education";
 import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { Snowfall } from "@/components/Snowfall";
+import { ChatWidget } from "@/components/ChatWidget";
 import { ResumeModal } from "@/components/ResumeModal";
 import { DeveloperTerminal } from "@/components/DeveloperTerminal";
+
+const SNOW_STORAGE_KEY = "khalid_portfolio_snow";
 
 export default function Home() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
+
+  const [isSnowing, setIsSnowing] = useState(false);
+
+  // On by default, unless the visitor turned it off or prefers reduced motion
+  useEffect(() => {
+    const saved = localStorage.getItem(SNOW_STORAGE_KEY);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setIsSnowing(saved ? saved === "on" : !reducedMotion);
+  }, []);
+
+  const toggleSnow = () => {
+    localStorage.setItem(SNOW_STORAGE_KEY, isSnowing ? "off" : "on");
+    setIsSnowing(!isSnowing);
+  };
 
   const handleOpenContact = () => {
     const el = document.getElementById("contact");
@@ -27,60 +47,69 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white text-ink dark:bg-ink dark:text-white">
-      {/* Navigation Header */}
-      <Navbar
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-white text-ink dark:bg-ink dark:text-white">
+        <ScrollProgress />
+        {isSnowing && <Snowfall />}
 
-      <main className="relative">
-        {/* Hero Section */}
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        {/* Navigation Header */}
+        <Navbar
+          isSnowing={isSnowing}
+          onToggleSnow={toggleSnow}
+          onOpenResume={() => setIsResumeOpen(true)}
+          onOpenTerminal={() => setIsTerminalOpen(true)}
+        />
 
-        {/* Developer Metrics Strip */}
-        <StatsStrip />
+        <main className="relative">
+          {/* Hero Section */}
+          <Hero onOpenResume={() => setIsResumeOpen(true)} />
 
-        {/* About Section */}
-        <About />
+          {/* Developer Metrics Strip */}
+          <StatsStrip />
 
-        {/* Experience Section */}
-        <Experience />
+          {/* About Section */}
+          <About />
 
-        {/* Technical Skills Section */}
-        <Skills />
+          {/* Experience Section */}
+          <Experience />
 
-        {/* Featured Projects Section */}
-        <Projects />
+          {/* Technical Skills Section */}
+          <Skills />
 
-        {/* Education Section */}
-        <Education />
+          {/* Featured Projects Section */}
+          <Projects />
 
-        {/* Achievements & Activities Section */}
-        <Achievements />
+          {/* Education Section */}
+          <Education />
 
-        {/* Contact Section */}
-        <Contact />
-      </main>
+          {/* Achievements & Activities Section */}
+          <Achievements />
 
-      {/* Footer */}
-      <Footer
-        onOpenTerminal={() => setIsTerminalOpen(true)}
-        onOpenResume={() => setIsResumeOpen(true)}
-      />
+          {/* Contact Section */}
+          <Contact />
+        </main>
+
+        {/* Footer */}
+        <Footer
+          onOpenTerminal={() => setIsTerminalOpen(true)}
+          onOpenResume={() => setIsResumeOpen(true)}
+        />
+
+        <ChatWidget />
 
       {/* Interactive CV / Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+        />
 
-      {/* Interactive Developer CLI Terminal */}
-      <DeveloperTerminal
-        isOpen={isTerminalOpen}
-        onClose={() => setIsTerminalOpen(false)}
-        onOpenContact={handleOpenContact}
-      />
-    </div>
+        {/* Interactive Developer CLI Terminal */}
+        <DeveloperTerminal
+          isOpen={isTerminalOpen}
+          onClose={() => setIsTerminalOpen(false)}
+          onOpenContact={handleOpenContact}
+        />
+      </div>
+    </MotionConfig>
   );
 }

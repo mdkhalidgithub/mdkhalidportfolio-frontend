@@ -38,11 +38,29 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+
+  .btn svg {
+    @apply transition-transform duration-200;
+  }
+
+  .btn:hover svg {
+    @apply scale-110;
   }
 
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+    @apply btn relative overflow-hidden bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  /* Light sweeps across the button on hover */
+  .btn-primary::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[150%] -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent;
+  }
+
+  .btn-primary:hover::after {
+    @apply translate-x-[300%] transition-transform duration-700;
   }
 
   .btn-white {
@@ -63,11 +81,27 @@ body {
   }
 
   .tag {
-    @apply rounded-lg bg-mist px-3 py-1.5 text-sm text-neutral-700 dark:bg-white/[0.06] dark:text-neutral-300;
+    @apply rounded-lg bg-mist px-3 py-1.5 text-sm text-neutral-700 transition duration-200 hover:-translate-y-0.5 hover:text-brand-600 dark:bg-white/[0.06] dark:text-neutral-300 dark:hover:text-brand-400;
   }
 
   .icon-badge {
-    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white;
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white transition-transform duration-300 group-hover/card:-rotate-6 group-hover/card:scale-110;
+  }
+
+  /* Soft light that follows the mouse; position is set by TiltCard */
+  .glow-card {
+    @apply relative;
+  }
+
+  .glow-card::after {
+    content: "";
+    border-radius: inherit;
+    background: radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(101, 151, 255, 0.16), transparent 70%);
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300;
+  }
+
+  .glow-card:hover::after {
+    @apply opacity-100;
   }
 
   .field {
@@ -124,6 +158,87 @@ html.dark ::-webkit-scrollbar-thumb {
 
 .animate-cursor-blink {
   animation: cursor-blink 1s infinite;
+}
+
+/* Entrances that run on load, without waiting for JavaScript */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+.animate-rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+
+.animate-dialog-in {
+  animation: dialog-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hero buildings rise from the ground, then their windows glow */
+@keyframes tower-rise {
+  from { opacity: 0; transform: translateY(100%); }
+}
+
+.animate-tower {
+  transform-box: fill-box;
+  animation: tower-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes window-glow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.animate-window {
+  opacity: 0;
+  animation: window-glow 6s ease-in-out infinite;
+}
+
+/* The track holds two copies, so half its width is one full loop */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Drifting shapes behind the blue call-to-action band */
+@keyframes drift {
+  from { transform: translate3d(-6%, 0, 0) rotate(-12deg); }
+  to { transform: translate3d(6%, -10%, 0) rotate(-6deg); }
+}
+
+.animate-drift {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
