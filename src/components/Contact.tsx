@@ -5,18 +5,15 @@ import { personalInfo } from "@/data/portfolioData";
 import { copyToClipboard } from "@/lib/utils";
 import confetti from "canvas-confetti";
 import {
+  ArrowUpRight,
   Mail,
   Phone,
-  Linkedin,
-  Github,
-  Code2,
+  MapPin,
   Copy,
   Check,
   Send,
   Loader2,
-  Sparkles,
   AlertCircle,
-  MessageSquare,
 } from "lucide-react";
 
 export const Contact: React.FC = () => {
@@ -125,268 +122,222 @@ export const Contact: React.FC = () => {
     }
   };
 
+  const channels = [
+    {
+      id: "email",
+      label: "Email",
+      value: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+      Icon: Mail,
+    },
+    {
+      id: "phone",
+      label: "Mobile",
+      value: personalInfo.phone,
+      href: `tel:${personalInfo.phone}`,
+      Icon: Phone,
+    },
+  ];
+
+  const profiles = [
+    { label: "GitHub", href: personalInfo.github },
+    { label: "LinkedIn", href: personalInfo.linkedin },
+    { label: "LeetCode", href: personalInfo.leetcode },
+  ];
+
+  const labelClass = "mb-2 block text-base font-medium";
+  const errorClass = "mt-1.5 text-sm text-red-600 dark:text-red-400";
+
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
-      {/* Background glow orb */}
-      <div className="absolute top-1/2 right-1/3 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950/60 border border-purple-300 dark:border-purple-500/30 text-xs font-mono uppercase tracking-widest text-purple-700 dark:text-purple-300 mb-3">
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>Get In Touch</span>
+    <section id="contact">
+      {/* Blue call-to-action band */}
+      <div className="bg-brand-600 py-16 text-white lg:py-20">
+        <div className="container-page flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.15]">
+              Let&apos;s build something together
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+              I&apos;m open to software engineering opportunities, full-stack development projects, and technically challenging products where I can contribute and grow.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            <span className="text-gradient-white">LET&apos;S BUILD SOMETHING TOGETHER</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full mt-4" />
-          <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-4 max-w-2xl leading-relaxed">
-            I&apos;m open to software engineering opportunities, full-stack development projects, and technically challenging products where I can contribute and grow.
-          </p>
+          <a href={`mailto:${personalInfo.email}`} className="btn-white shrink-0 self-start lg:self-center">
+            <Mail className="h-4 w-4" />
+            <span>Email me</span>
+          </a>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Column: Direct Contact Details & Verified Socials */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0F1428]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-xl shadow-xl shadow-slate-200/50 dark:shadow-black/30 space-y-6">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-                <span>Contact Channels</span>
-              </h3>
+      <div className="py-20 dark:bg-ink-deep lg:py-28">
+        <div className="container-page grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Get in touch</p>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Contact details</h3>
 
-              {/* Email Card */}
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#080B1A] border border-slate-200 dark:border-white/[0.06] hover:border-purple-400 dark:hover:border-purple-500/40 transition-colors flex items-center justify-between gap-3 shadow-sm">
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className="p-2.5 rounded-lg bg-purple-100 dark:bg-purple-950/60 border border-purple-300 dark:border-purple-500/30 text-purple-700 dark:text-purple-400">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="overflow-hidden">
-                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">Email</div>
+            <ul className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-ink-line dark:border-ink-line">
+              {channels.map(({ id, label, value, href, Icon }) => (
+                <li key={id} className="flex items-center gap-4 py-5">
+                  <span className="icon-badge">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm text-neutral-600 dark:text-neutral-400">{label}</p>
                     <a
-                      href={`mailto:${personalInfo.email}`}
-                      className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-purple-600 dark:hover:text-cyan-300 transition-colors truncate block"
+                      href={href}
+                      className="block break-words text-lg font-semibold hover:text-brand-600 dark:hover:text-brand-400"
                     >
-                      {personalInfo.email}
+                      {value}
                     </a>
                   </div>
+                  <button
+                    onClick={() => handleCopy(value, id)}
+                    title={`Copy ${label.toLowerCase()}`}
+                    aria-label={`Copy ${label.toLowerCase()}`}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-neutral-600 transition-colors hover:bg-mist hover:text-brand-600 dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white"
+                  >
+                    {copiedField === id ? (
+                      <Check className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <Copy className="h-5 w-5" />
+                    )}
+                  </button>
+                </li>
+              ))}
+              <li className="flex items-center gap-4 py-5">
+                <span className="icon-badge">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400">Location</p>
+                  <p className="text-lg font-semibold">{personalInfo.location}</p>
                 </div>
+              </li>
+            </ul>
 
-                <button
-                  onClick={() => handleCopy(personalInfo.email, "email")}
-                  title="Copy email to clipboard"
-                  className="p-2 rounded-lg bg-slate-200/70 dark:bg-white/[0.04] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0"
+            <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
+              {profiles.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-base font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
                 >
-                  {copiedField === "email" ? (
-                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Phone Card */}
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#080B1A] border border-slate-200 dark:border-white/[0.06] hover:border-purple-400 dark:hover:border-purple-500/40 transition-colors flex items-center justify-between gap-3 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-cyan-100 dark:bg-cyan-950/60 border border-cyan-300 dark:border-cyan-500/30 text-cyan-700 dark:text-cyan-400">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">Mobile</div>
-                    <a
-                      href={`tel:${personalInfo.phone}`}
-                      className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-purple-600 dark:hover:text-cyan-300 transition-colors"
-                    >
-                      {personalInfo.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => handleCopy(personalInfo.phone, "phone")}
-                  title="Copy phone to clipboard"
-                  className="p-2 rounded-lg bg-slate-200/70 dark:bg-white/[0.04] hover:bg-slate-300/80 dark:hover:bg-white/[0.1] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors shrink-0"
-                >
-                  {copiedField === "phone" ? (
-                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-
-              {/* Verified Profiles */}
-              <div className="pt-2">
-                <div className="text-xs uppercase font-mono text-slate-500 dark:text-slate-400 tracking-wider mb-3">
-                  Verified Developer Profiles:
-                </div>
-                <div className="grid grid-cols-3 gap-2.5">
-                  <a
-                    href={personalInfo.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#080B1A] border border-slate-200 dark:border-white/[0.06] hover:border-purple-400 dark:hover:border-purple-500/40 flex flex-col items-center justify-center gap-1.5 text-center group transition-colors shadow-sm"
-                  >
-                    <Github className="w-5 h-5 text-slate-600 dark:text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors" />
-                    <span className="text-[11px] font-mono text-slate-800 dark:text-slate-300">GitHub</span>
-                  </a>
-
-                  <a
-                    href={personalInfo.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#080B1A] border border-slate-200 dark:border-white/[0.06] hover:border-cyan-400 dark:hover:border-cyan-500/40 flex flex-col items-center justify-center gap-1.5 text-center group transition-colors shadow-sm"
-                  >
-                    <Linkedin className="w-5 h-5 text-slate-600 dark:text-slate-400 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors" />
-                    <span className="text-[11px] font-mono text-slate-800 dark:text-slate-300">LinkedIn</span>
-                  </a>
-
-                  <a
-                    href={personalInfo.leetcode}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#080B1A] border border-slate-200 dark:border-white/[0.06] hover:border-amber-400 dark:hover:border-amber-500/40 flex flex-col items-center justify-center gap-1.5 text-center group transition-colors shadow-sm"
-                  >
-                    <Code2 className="w-5 h-5 text-slate-600 dark:text-slate-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors" />
-                    <span className="text-[11px] font-mono text-slate-800 dark:text-slate-300">LeetCode</span>
-                  </a>
-                </div>
-              </div>
+                  {label}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Right Column: Interactive Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0F1428]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-xl shadow-xl shadow-slate-200/50 dark:shadow-black/30">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
-                Send a Direct Message
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 font-mono">
-                Fill out the form below to connect directly regarding roles or collaborations.
-              </p>
+            <h3 className="text-2xl font-semibold tracking-tight">Send a direct message</h3>
+            <p className="mb-8 mt-2 text-base text-neutral-600 dark:text-neutral-400">
+              Fill out the form below to connect directly regarding roles or collaborations.
+            </p>
 
-              {formStatus.type && (
-                <div
-                  className={`p-4 rounded-xl mb-6 text-xs sm:text-sm flex items-start gap-2.5 ${
-                    formStatus.type === "success"
-                      ? "bg-emerald-100 dark:bg-emerald-950/70 border border-emerald-300 dark:border-emerald-500/40 text-emerald-900 dark:text-emerald-200"
-                      : "bg-red-100 dark:bg-red-950/70 border border-red-300 dark:border-red-500/40 text-red-900 dark:text-red-200"
-                  }`}
-                >
-                  {formStatus.type === "success" ? (
-                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  ) : (
-                    <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
-                  )}
-                  <span>{formStatus.message}</span>
-                </div>
-              )}
+            {formStatus.type && (
+              <div
+                role={formStatus.type === "error" ? "alert" : "status"}
+                className={`mb-6 flex items-start gap-3 rounded-xl p-4 text-base ${
+                  formStatus.type === "success"
+                    ? "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200"
+                    : "bg-red-50 text-red-900 dark:bg-red-950/60 dark:text-red-200"
+                }`}
+              >
+                {formStatus.type === "success" ? (
+                  <Check className="mt-0.5 h-5 w-5 shrink-0" />
+                ) : (
+                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+                )}
+                <span>{formStatus.message}</span>
+              </div>
+            )}
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Name field */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-mono text-slate-700 dark:text-slate-300 font-medium">
-                      Your Name <span className="text-pink-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Alex Miller"
-                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#080B1A] border text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-all ${
-                        validationErrors.name
-                          ? "border-red-500/60"
-                          : "border-slate-300 dark:border-white/[0.08] focus:border-purple-500"
-                      }`}
-                    />
-                    {validationErrors.name && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 font-mono">
-                        {validationErrors.name}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email field */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-mono text-slate-700 dark:text-slate-300 font-medium">
-                      Email Address <span className="text-pink-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. alex@company.com"
-                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#080B1A] border text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-all ${
-                        validationErrors.email
-                          ? "border-red-500/60"
-                          : "border-slate-300 dark:border-white/[0.08] focus:border-purple-500"
-                      }`}
-                    />
-                    {validationErrors.email && (
-                      <p className="text-[11px] text-red-600 dark:text-red-400 font-mono">
-                        {validationErrors.email}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Subject field */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-slate-700 dark:text-slate-300 font-medium">
-                    Subject / Topic (Optional)
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="contact-name" className={labelClass}>
+                    Your name (required)
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    placeholder="e.g. Software Engineer Opportunity / Project Inquiry"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#080B1A] border border-slate-300 dark:border-white/[0.08] focus:border-purple-500 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-all"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="e.g. Alex Miller"
+                    aria-invalid={!!validationErrors.name}
+                    className={`field ${validationErrors.name ? "!border-red-500" : ""}`}
                   />
+                  {validationErrors.name && <p className={errorClass}>{validationErrors.name}</p>}
                 </div>
-
-                {/* Message field */}
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-mono text-slate-700 dark:text-slate-300 font-medium">
-                    Message <span className="text-pink-500">*</span>
+                <div>
+                  <label htmlFor="contact-email" className={labelClass}>
+                    Email (required)
                   </label>
-                  <textarea
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Hello Khalid, we came across your background in full-stack web and backend engineering..."
-                    className={`w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#080B1A] border text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-purple-500 transition-all resize-none ${
-                      validationErrors.message
-                        ? "border-red-500/60"
-                        : "border-slate-300 dark:border-white/[0.08] focus:border-purple-500"
-                    }`}
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="e.g. alex@company.com"
+                    aria-invalid={!!validationErrors.email}
+                    className={`field ${validationErrors.email ? "!border-red-500" : ""}`}
                   />
-                  {validationErrors.message && (
-                    <p className="text-[11px] text-red-600 dark:text-red-400 font-mono">
-                      {validationErrors.message}
-                    </p>
-                  )}
+                  {validationErrors.email && <p className={errorClass}>{validationErrors.email}</p>}
                 </div>
+              </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 text-white font-semibold text-xs tracking-wider uppercase shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center gap-2"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Transmitting Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
+              <div>
+                <label htmlFor="contact-subject" className={labelClass}>
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  value={formData.subject}
+                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  placeholder="e.g. Software Engineer Opportunity / Project Inquiry"
+                  className="field"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className={labelClass}>
+                  Message (required)
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={5}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder="Hello Khalid, we came across your background in full-stack web and backend engineering..."
+                  aria-invalid={!!validationErrors.message}
+                  className={`field resize-none ${validationErrors.message ? "!border-red-500" : ""}`}
+                />
+                {validationErrors.message && <p className={errorClass}>{validationErrors.message}</p>}
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Sending message...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" />
+                    <span>Send message</span>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </div>
       </div>

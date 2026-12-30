@@ -41,7 +41,7 @@ export const stats: StatItem[] = [
   },
   {
     label: "Professional Roles",
-    value: "4+",
+    value: "5",
     sublabel: "Full-Stack & Engineering Roles",
     iconName: "Briefcase",
   },
@@ -61,20 +61,47 @@ export const stats: StatItem[] = [
 
 export const experiences: ExperienceItem[] = [
   {
+    id: "genie-realty",
+    company: "Genie Realty",
+    role: "Full Stack Developer",
+    location: "New Delhi, India",
+    duration: "Dec 2026 – Present",
+    period: "2026 – Present",
+    isCurrent: true,
+    project: "Real Estate CRM & Internal Operations",
+    description: [
+      "Developed **full-stack CRM & internal operations modules** for a real estate company using Next.js, React, TypeScript, PostgreSQL, Supabase, and Docker, including lead management, Customer 360, attendance, HR onboarding, beat planning, and role-based access control.",
+      "Built **AI & marketing automation** by integrating Sarvam AI voice calling, WhatsApp Business messaging, Meta Lead Ads, Zoho Mail, and Zoho Cliq through REST APIs and webhooks, automating lead capture, qualification calls, follow-ups, multi-channel campaigns, and daily ad performance reporting.",
+    ],
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Supabase",
+      "Docker",
+      "REST APIs",
+      "Webhooks",
+      "Sarvam AI",
+      "WhatsApp Business",
+      "Meta Lead Ads",
+      "Zoho",
+      "RBAC",
+    ],
+  },
+  {
     id: "mobiloitte-fullstack",
     company: "Mobiloitte",
     role: "Software Engineer (Full Stack)",
     location: "New Delhi, India",
-    duration: "Jun 2026 – Present",
-    period: "2026 – Present",
-    isCurrent: true,
+    duration: "Jun 2026 – Oct 2026",
+    period: "2026",
     project: "Bikaner Laboratory (bikanerlaboratory.com)",
     projectUrl: "https://bikanerlaboratory.com",
     description: [
-      "Developed and maintained a scalable Laboratory Information Management System (LIMS) using Next.js, Python, FastAPI, MongoDB, and RESTful APIs.",
-      "Engineered full production modules for Patient Management, Laboratory Operations, Billing, Report Generation, and Dashboard Analytics.",
-      "Built high-performance backend services, dynamic PDF laboratory reports with barcode integration, and AI-powered chatbot features.",
-      "Implemented Excel/CSV bulk import, role-based authentication (RBAC), and optimized application performance, security, and responsiveness for a production healthcare platform.",
+      "Developed and maintained **Bikaner Laboratory**, a scalable Laboratory Information Management System (LIMS) using Next.js, Python, FastAPI, MongoDB, and RESTful APIs, covering patient management, laboratory operations, billing, diagnostic reports, and dashboards.",
+      "Developed an **AI-powered chatbot** using Generative AI, LLMs, Retrieval-Augmented Generation (RAG), prompt engineering, and context-aware information retrieval.",
+      "Integrated **AI voice agents**, conversational AI, WhatsApp Business API, email automation, and marketing campaigns to streamline patient communication and healthcare workflows.",
     ],
     technologies: [
       "Next.js",
@@ -82,10 +109,11 @@ export const experiences: ExperienceItem[] = [
       "FastAPI",
       "MongoDB",
       "RESTful APIs",
-      "Dynamic PDF",
-      "Barcode Integration",
-      "AI Chatbot",
-      "RBAC",
+      "Generative AI",
+      "LLMs",
+      "RAG",
+      "AI Voice Agents",
+      "WhatsApp Business API",
     ],
   },
   {
@@ -97,10 +125,9 @@ export const experiences: ExperienceItem[] = [
     period: "2026",
     project: "Converiqo.ai",
     description: [
-      "Developed the Lead Generation & Management Module for Converiqo.ai using the full MERN Stack.",
-      "Built robust backend schemas, state management, and API integrations for automated lead capture, status workflows, and pipeline analytics.",
+      "Developed the **Lead Generation & Management Module** for Converiqo.ai using the **MERN Stack** (MongoDB, Express.js, React.js, Node.js).",
     ],
-    technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "REST APIs", "MERN Stack"],
+    technologies: ["MongoDB", "Express.js", "React.js", "Node.js"],
   },
   {
     id: "infosys-springboard",
@@ -111,10 +138,10 @@ export const experiences: ExperienceItem[] = [
     period: "2026",
     project: "Web-Based Kanban Task Manager",
     description: [
-      "Created a Web-Based Kanban Task Manager using Angular with drag-and-drop functionality for efficient agile workflow management.",
-      "Optimised full CRUD operations enabling smooth task creation, multi-column status transitions, updates, and deletion.",
+      "Created a **web-based Kanban task manager** using Angular with drag-and-drop functionality for efficient workflow management.",
+      "Optimised full CRUD operations, enabling task creation, updates, and deletion across workflow columns.",
     ],
-    technologies: ["Angular", "TypeScript", "CRUD Operations", "Drag & Drop", "Workflow Management"],
+    technologies: ["Angular", "CRUD Operations", "Drag & Drop"],
   },
   {
     id: "premac-ai",
@@ -125,10 +152,10 @@ export const experiences: ExperienceItem[] = [
     period: "2025",
     project: "Interactive Interview Application",
     description: [
-      "Orchestrated the development of an interactive interview application utilizing React.js and Vite.",
-      "Enabled low-latency bidirectional communication through WebSockets for seamless, instant interviewer–candidate collaboration.",
+      "Orchestrated the development of an **interactive interview application** with React.js and Vite.",
+      "Enabled bidirectional communication through **WebSockets** for instant interviewer–candidate interaction.",
     ],
-    technologies: ["React.js", "Vite", "WebSockets", "Real-Time Sync", "JavaScript"],
+    technologies: ["React.js", "Vite", "WebSockets"],
   },
 ];
 
@@ -137,10 +164,10 @@ export const skillCategories: SkillCategory[] = [
     name: "Languages",
     description: "Core programming languages used for application logic, systems, and algorithms.",
     skills: [
-      { name: "JavaScript", level: "Advanced", icon: "FileCode", color: "text-amber-400" },
+      { name: "Python", level: "Intermediate", icon: "Terminal", color: "text-emerald-400" },
       { name: "Java", level: "Proficient", icon: "Coffee", color: "text-red-400" },
+      { name: "JavaScript", level: "Advanced", icon: "FileCode", color: "text-amber-400" },
       { name: "SQL", level: "Proficient", icon: "Database", color: "text-cyan-400" },
-      { name: "Python (Basic)", level: "Intermediate", icon: "Terminal", color: "text-emerald-400" },
     ],
   },
   {
@@ -155,6 +182,19 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    name: "AI Development & Integration",
+    description: "Generative AI, retrieval, and voice capabilities built into production applications.",
+    skills: [
+      { name: "Generative AI", icon: "Sparkles" },
+      { name: "LLMs", icon: "BrainCircuit" },
+      { name: "RAG", icon: "FileSearch" },
+      { name: "AI Chatbot", icon: "Bot" },
+      { name: "AI Voice Agents", icon: "Mic" },
+      { name: "Conversational AI", icon: "MessagesSquare" },
+      { name: "LLM API Integration", icon: "Plug" },
+    ],
+  },
+  {
     name: "Tools & Development",
     description: "Development environments, version control, API testing, and AI-accelerated tooling.",
     skills: [
@@ -163,8 +203,10 @@ export const skillCategories: SkillCategory[] = [
       { name: "GitLab", level: "Proficient", icon: "Gitlab", color: "text-orange-400" },
       { name: "Postman", level: "Proficient", icon: "Send", color: "text-orange-500" },
       { name: "Docker", level: "Intermediate", icon: "Box", color: "text-blue-400" },
+      { name: "Exotel", icon: "Phone" },
       { name: "Antigravity-AI", level: "Advanced", icon: "Sparkles", color: "text-purple-300" },
       { name: "Cursor-AI", level: "Advanced", icon: "Wand2", color: "text-violet-400" },
+      { name: "Claude-AI", icon: "Bot" },
     ],
   },
 ];
@@ -187,7 +229,7 @@ export const projects: ProjectItem[] = [
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "REST APIs"],
     role: "Full Stack Engineer (Frontend, Backend & Auth Architecture)",
     githubUrl: "https://github.com/mdkhalidgithub",
-    liveUrl: "https://github.com/mdkhalidgithub",
+    liveUrl: "https://carrental-seven-xi.vercel.app",
   },
   {
     id: "ai-code-review",
@@ -206,7 +248,7 @@ export const projects: ProjectItem[] = [
     technologies: ["React.js", "Node.js", "Express.js", "Google Gemini API", "LLM Integration"],
     role: "AI & Full Stack Developer (API Integration & Prompt Architecture)",
     githubUrl: "https://github.com/mdkhalidgithub",
-    liveUrl: "https://github.com/mdkhalidgithub",
+    liveUrl: "https://code-review-brown.vercel.app",
   },
 ];
 
@@ -270,7 +312,7 @@ export const heroCodeSnippet = `const softwareEngineer = {
   ],
   metrics: {
     problemsSolved: "180+",
-    professionalRoles: 4,
+    professionalRoles: 5,
     productionSystems: ["Bikaner Laboratory LIMS", "Converiqo.ai"]
   },
   status: "Open to Software Engineering Opportunities",

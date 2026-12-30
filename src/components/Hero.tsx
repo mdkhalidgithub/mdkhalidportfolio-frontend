@@ -2,17 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { personalInfo } from "@/data/portfolioData";
-import { HeroCodeCard } from "./HeroCodeCard";
-import {
-  ArrowUpRight,
-  FileDown,
-  Mail,
-  Github,
-  Linkedin,
-  Code2,
-  Sparkles,
-  ChevronDown,
-} from "lucide-react";
+import { FileDown, Mail, Github, Linkedin, Code2 } from "lucide-react";
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -54,138 +44,113 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     }
   };
 
+  const socials = [
+    { href: personalInfo.github, label: "GitHub", Icon: Github },
+    { href: personalInfo.linkedin, label: "LinkedIn", Icon: Linkedin },
+    { href: personalInfo.leetcode, label: "LeetCode", Icon: Code2 },
+    { href: `mailto:${personalInfo.email}`, label: "Email", Icon: Mail },
+  ];
+
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-16 md:pt-36 md:pb-24 flex flex-col justify-center overflow-hidden bg-grid-pattern"
+      className="hero-backdrop relative flex min-h-[640px] flex-col justify-center overflow-hidden pb-24 pt-36 text-white lg:min-h-[78vh] lg:pb-32"
     >
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[350px] h-[350px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[300px] h-[300px] bg-pink-500/10 rounded-full blur-[100px] pointer-events-none" />
+      <HeroFacade />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Bio & Actions */}
-          <div className="lg:col-span-6 space-y-6 text-left">
-            {/* Greeting & Name */}
-            <div className="space-y-2">
-              <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base font-medium tracking-wide">
-                Hello, I&apos;m
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                <span className="text-gradient-white">{personalInfo.name}</span>
-              </h1>
-            </div>
+      <div className="container-page relative text-center">
+        <p className="text-2xl font-semibold sm:text-3xl lg:text-4xl">Hello, I&apos;m</p>
+        <h1 className="mt-2 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+          {personalInfo.name}
+        </h1>
 
-            {/* Animated Dynamic Role */}
-            <div className="h-10 sm:h-12 flex items-center">
-              <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-gradient-purple">
-                {displayedText}
-              </span>
-              <span className="inline-block w-0.5 h-6 sm:h-8 ml-1 bg-purple-600 dark:bg-cyan-400 animate-cursor-blink" />
-            </div>
+        <p className="mt-4 flex h-10 items-center justify-center text-xl font-semibold text-brand-300 sm:text-2xl">
+          <span className="sr-only">{personalInfo.titles[0]}</span>
+          <span aria-hidden="true">{displayedText}</span>
+          <span
+            aria-hidden="true"
+            className="ml-1 inline-block h-6 w-0.5 animate-cursor-blink bg-accent"
+          />
+        </p>
 
-            {/* Professional Summary */}
-            <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-              {personalInfo.bio}
-            </p>
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
+          {personalInfo.bio}
+        </p>
 
-            {/* CTA Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <button
-                onClick={() => scrollToSection("projects")}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold text-xs tracking-wider uppercase shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center gap-2"
-              >
-                <span>View My Work</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-
-              <a
-                href="/resume.pdf"
-                download="Md_Khalid_Software_Engineer_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-xl bg-white dark:bg-[#0F1428] border border-purple-300 dark:border-purple-500/30 text-purple-700 dark:text-purple-200 font-semibold text-xs tracking-wider uppercase hover:border-purple-500 dark:hover:border-purple-400 hover:bg-purple-50 dark:hover:bg-[#141B35] shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-2"
-              >
-                <FileDown className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                <span>Download Resume</span>
-              </a>
-
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="px-5 py-3 rounded-xl bg-white/60 dark:bg-transparent border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs tracking-wider uppercase hover:border-purple-400 dark:hover:border-cyan-400/50 hover:text-purple-700 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-white/[0.03] shadow-sm transition-all duration-200 flex items-center gap-2"
-              >
-                <Mail className="w-4 h-4" />
-                <span>Contact Me</span>
-              </button>
-            </div>
-
-            {/* Verified Social Profile Links */}
-            <div className="pt-4 flex items-center gap-4">
-              <span className="text-xs uppercase font-mono text-slate-500 tracking-wider">
-                Connect:
-              </span>
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={personalInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Md Khalid GitHub Profile"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#0F1428] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-purple-400 dark:hover:border-purple-500/40 hover:bg-slate-50 dark:hover:bg-[#151D38] shadow-sm transition-all duration-200"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={personalInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Md Khalid LinkedIn Profile"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#0F1428] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-400 dark:hover:border-cyan-500/40 hover:bg-slate-50 dark:hover:bg-[#151D38] shadow-sm transition-all duration-200"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={personalInfo.leetcode}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Md Khalid LeetCode Profile"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#0F1428] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-400 dark:hover:border-amber-500/40 hover:bg-slate-50 dark:hover:bg-[#151D38] shadow-sm transition-all duration-200"
-                >
-                  <Code2 className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  aria-label="Send Email to Md Khalid"
-                  className="p-2.5 rounded-xl bg-white dark:bg-[#0F1428] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400 hover:border-pink-400 dark:hover:border-pink-500/40 hover:bg-slate-50 dark:hover:bg-[#151D38] shadow-sm transition-all duration-200"
-                >
-                  <Mail className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Interactive macOS Code Card */}
-          <div className="lg:col-span-6 flex justify-center items-center">
-            <HeroCodeCard />
-          </div>
+        <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          <button onClick={() => scrollToSection("projects")} className="btn-primary">
+            View my work
+          </button>
+          <a
+            href="/resume.pdf"
+            download="Md_Khalid_Software_Engineer_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost-dark"
+          >
+            <FileDown className="h-4 w-4" />
+            <span>Download resume</span>
+          </a>
+          <button onClick={() => scrollToSection("contact")} className="btn-ghost-dark">
+            <Mail className="h-4 w-4" />
+            <span>Contact me</span>
+          </button>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="mt-16 flex justify-center">
-          <button
-            onClick={() => scrollToSection("about")}
-            aria-label="Scroll to About Section"
-            className="group flex flex-col items-center gap-1.5 text-slate-500 hover:text-cyan-400 transition-colors duration-200"
-          >
-            <span className="text-[10px] uppercase font-mono tracking-widest">Scroll Down</span>
-            <ChevronDown className="w-4 h-4 animate-bounce text-slate-400 group-hover:text-cyan-400" />
-          </button>
+        <div className="mt-8 flex justify-center gap-2">
+          {socials.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("mailto:") ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <Icon className="h-5 w-5" />
+            </a>
+          ))}
         </div>
       </div>
     </section>
+  );
+};
+
+/** Decorative glass-facade drawing behind the hero copy. */
+const HeroFacade: React.FC = () => {
+  const columns = [180, 270, 370, 480, 590, 480, 370, 270, 180];
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1440 640"
+      preserveAspectRatio="xMidYMax slice"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-full w-full"
+    >
+      {columns.map((height, i) => {
+        const x = i * 160;
+        const top = 640 - height;
+        const slope = i < 4 ? -45 : i > 4 ? 45 : 0;
+        const [left, right] = i === 4 ? [30, 30] : slope < 0 ? [45, 0] : [0, 45];
+        return (
+          <g key={i}>
+            <path
+              d={`M${x} ${top + left}L${i === 4 ? `${x + 80} ${top}L` : ""}${x + 160} ${top + right}V640H${x}Z`}
+              fill="#6597FF"
+              fillOpacity={i % 2 ? 0.07 : 0.12}
+            />
+            {Array.from({ length: Math.floor((height - 50) / 62) }).map((_, r) => (
+              <path
+                key={r}
+                d={`M${x} ${top + left + 62 * (r + 1)}L${x + 160} ${top + right + 62 * (r + 1)}`}
+                stroke="#C9DAFD"
+                strokeOpacity="0.1"
+              />
+            ))}
+            <path d={`M${x + 80} ${top + 25}V640M${x} ${top + left}V640`} stroke="#C9DAFD" strokeOpacity="0.1" />
+          </g>
+        );
+      })}
+    </svg>
   );
 };

@@ -1,59 +1,89 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  NAME_VARIANTS,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+  structuredData,
+} from "@/data/seo";
 import "./globals.css";
 
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
-  title: "Md Khalid | Software Engineer | Full Stack Developer",
-  description:
-    "Md Khalid is a Software Engineer specializing in full-stack web development, React.js, Next.js, Node.js, backend systems, REST APIs, and AI-powered applications.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: "Md Khalid",
+  alternates: { canonical: "/" },
   keywords: [
     "Md Khalid",
-    "Software Engineer",
-    "Full Stack Developer",
-    "MERN Stack",
+    ...NAME_VARIANTS,
+    "Md Khalid portfolio",
+    "Md Khalid software engineer",
+    "Md Khalid full stack developer",
+    "Full Stack Developer New Delhi",
     "Next.js",
     "React.js",
     "Node.js",
-    "Express.js",
-    "FastAPI",
     "Python",
-    "MongoDB",
-    "Portfolio",
+    "AI integration",
   ],
-  authors: [{ name: "Md Khalid", url: "https://github.com/mdkhalidgithub" }],
+  authors: [{ name: "Md Khalid", url: SITE_URL }],
   creator: "Md Khalid",
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: "Md",
+    lastName: "Khalid",
+    username: "mdkhalid",
     locale: "en_US",
-    url: "https://github.com/mdkhalidgithub",
-    title: "Md Khalid | Software Engineer | Full Stack Developer",
-    description:
-      "Software Engineer specializing in full-stack web development, scalable backend systems, modern React applications, and AI-powered solutions.",
-    siteName: "Md Khalid Portfolio",
+    url: "/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Md Khalid",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Md Khalid — Software Engineer Portfolio",
+        alt: "Md Khalid, Full Stack Developer and Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md Khalid | Software Engineer | Full Stack Developer",
-    description:
-      "Software Engineer specializing in full-stack web development, scalable backend systems, modern React applications, and AI-powered solutions.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080B1A",
+  themeColor: "#121212",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,40 +95,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Md Khalid",
-    jobTitle: "Software Engineer",
-    url: "https://github.com/mdkhalidgithub",
-    sameAs: [
-      "https://github.com/mdkhalidgithub",
-      "https://www.linkedin.com/in/md-khalid-6a33b5251",
-      "https://leetcode.com/u/mdkhalid07",
-    ],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Maharishi Markandeshwar (Deemed to be University)",
-    },
-    knowsAbout: [
-      "JavaScript",
-      "Java",
-      "SQL",
-      "Python",
-      "React.js",
-      "Next.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "FastAPI",
-      "RESTful APIs",
-      "WebSockets",
-      "Docker",
-    ],
-  };
-
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`light ${dmSans.variable} ${jetBrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -106,7 +108,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('khalid_portfolio_theme');
-                  var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                  var theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
                   var root = document.documentElement;
                   if (theme === 'dark') {
                     root.classList.add('dark');
@@ -124,11 +126,10 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
-        <link rel="icon" href="/favicon.svg" sizes="any" />
       </head>
-      <body className="bg-slate-50 text-slate-900 dark:bg-[#080B1A] dark:text-slate-100 antialiased selection:bg-purple-900/70 selection:text-white transition-colors duration-300">
+      <body className="bg-white font-sans text-ink antialiased selection:bg-brand-600 selection:text-white dark:bg-ink dark:text-white">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

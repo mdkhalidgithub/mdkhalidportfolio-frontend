@@ -27,7 +27,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-[#080B1A] dark:text-slate-100 selection:bg-purple-900/60 selection:text-white transition-colors duration-300">
+    <div className="relative min-h-screen bg-white text-ink dark:bg-ink dark:text-white">
       {/* Navigation Header */}
       <Navbar
         onOpenResume={() => setIsResumeOpen(true)}
