@@ -23,6 +23,9 @@ const chipClass =
 const headerButtonClass =
   "flex h-10 w-10 items-center justify-center rounded-xl text-white/80 transition hover:bg-white/15 hover:text-white";
 
+const isPhone = () => window.matchMedia("(max-width: 639px)").matches;
+const hasMouse = () => window.matchMedia("(pointer: fine)").matches;
+
 interface ChatPanelProps {
   onClose: () => void;
 }
@@ -33,14 +36,41 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onClose }) => {
   const [input, setInput] = useState("");
   const [isThinking, setIsThinking] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const nextId = useRef(1);
   const topicId = useRef<string>();
 
+  /** Keeps the cursor in the box. On touch screens this would pop up the keyboard, so it is left alone. */
+  const focusInput = () => {
+    if (hasMouse()) inputRef.current?.focus({ preventScroll: true });
+  };
+
   useEffect(() => {
-    inputRef.current?.focus();
+    focusInput();
     return () => clearTimeout(timer.current);
+  }, []);
+
+  // On phones the chat fills the screen: hold the page still and shrink with the keyboard
+  useEffect(() => {
+    if (!isPhone()) return;
+    const viewport = window.visualViewport;
+    const root = document.documentElement;
+    const fit = () => {
+      if (!viewport) return;
+      panelRef.current?.style.setProperty("--chat-top", `${viewport.offsetTop}px`);
+      panelRef.current?.style.setProperty("--chat-height", `${viewport.height}px`);
+    };
+    fit();
+    root.style.overflow = "hidden";
+    viewport?.addEventListener("resize", fit);
+    viewport?.addEventListener("scroll", fit);
+    return () => {
+      root.style.overflow = "";
+      viewport?.removeEventListener("resize", fit);
+      viewport?.removeEventListener("scroll", fit);
+    };
   }, []);
 
   // Bring the newest question to the top, so a long answer is read from its start
@@ -53,6 +83,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onClose }) => {
 
   const send = (text: string) => {
     const question = text.trim();
+    focusInput();
     if (!question || isThinking) return;
     setInput("");
     setIsThinking(true);
@@ -71,22 +102,32 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onClose }) => {
     topicId.current = undefined;
     setIsThinking(false);
     setMessages([{ id: nextId.current++, from: "bot", answer: WELCOME }]);
-    inputRef.current?.focus();
+    focusInput();
   };
 
   const goToSection = (section: string) => {
     // On phones the chat covers the page, so close it to show the section
-    if (window.innerWidth < 640) onClose();
-    document.getElementById(section.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+    if (isPhone()) onClose();
+    else focusInput();
+    // Wait for the page to be scrollable again after closing
+    setTimeout(() => document.getElementById(section.toLowerCase())?.scrollIntoView({ behavior: "smooth" }), 50);
+  };
+
+  // A click on empty space keeps the cursor in the box; selecting text to copy still works
+  const handleClick = (e: React.MouseEvent) => {
+    const onControl = (e.target as HTMLElement).closest("a, button, input");
+    if (!onControl && !window.getSelection()?.toString()) focusInput();
   };
 
   return (
     <div
+      ref={panelRef}
       id="portfolio-chat"
       role="dialog"
       aria-label="Chat about Md Khalid"
+      onClick={handleClick}
       onKeyDown={(e) => e.key === "Escape" && onClose()}
-      className="animate-dialog-in fixed inset-x-3 bottom-3 top-[84px] z-[48] flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white text-ink shadow-lift dark:border-ink-line dark:bg-ink-soft dark:text-white sm:inset-x-auto sm:bottom-24 sm:right-6 sm:top-auto sm:h-[min(620px,calc(100vh-190px))] sm:w-[410px] print:hidden"
+      className="animate-dialog-in fixed inset-x-0 top-[var(--chat-top,0px)] z-[70] flex h-[var(--chat-height,100dvh)] flex-col overflow-hidden border-neutral-200 bg-white text-ink shadow-lift dark:border-ink-line dark:bg-ink-soft dark:text-white sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:z-[48] sm:h-[min(640px,calc(100vh-120px))] sm:w-[410px] sm:rounded-2xl sm:border print:hidden"
     >
       <div className="flex shrink-0 items-center gap-3 bg-brand-600 py-3 pl-4 pr-2 text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,7 +184,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onClose }) => {
           e.preventDefault();
           send(input);
         }}
-        className="flex shrink-0 gap-2 border-t border-neutral-200 p-3 dark:border-ink-line"
+        className="flex shrink-0 gap-2 border-t border-neutral-200 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:border-ink-line"
       >
         <input
           ref={inputRef}
@@ -153,14 +194,18 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ onClose }) => {
           // Grammarly's badge would cover the send button
           data-gramm="false"
           aria-label="Your question"
+          enterKeyHint="send"
+          autoComplete="off"
           placeholder="Type your question..."
           className="field min-w-0 flex-1 !py-2.5"
         />
         <button
           type="submit"
-          disabled={!input.trim() || isThinking}
+          // Not "disabled": clicking it early would take the cursor out of the box
+          aria-disabled={!input.trim() || isThinking}
+          onMouseDown={(e) => e.preventDefault()}
           aria-label="Send question"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white transition hover:bg-brand-700 disabled:opacity-50"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white transition hover:bg-brand-700 aria-disabled:opacity-50"
         >
           <Send className="h-5 w-5" />
         </button>
